@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudge</title>
+
+<style>
+:root {
+  --bg: #08090c;
+  --panel: #111319;
+  --text: #ffffff;
+  --muted: #9297a3;
+  --border: #252832;
+  --accent: #568cff;
+}
+
+body.light {
+  --bg: #f4f5f8;
+  --panel: #ffffff;
+  --text: #171923;
+  --muted: #777d8b;
+  --border: #e5e7ed;
+  --accent: #3979ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background .2s, color .2s;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 25px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.theme {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 30px 24px;
+}
+
+h1 {
+  margin: 0 0 9px;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  background: var(--bg);
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.tabs button {
+  flex: 1;
+  border: 0;
+  padding: 11px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tabs button.active {
+  background: var(--panel);
+  color: var(--text);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin: 17px 0 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+.submit {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 24px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top">
+    <div class="logo">nudge.</div>
+    <button class="theme" onclick="toggleTheme()" id="themeButton">
+      ☀ Light mode
+    </button>
+  </div>
+
+  <div class="panel">
+
+    <h1 id="heading">Welcome to Nudge</h1>
+    <div class="subtitle" id="subtitle">
+      Your conversations, all in one place.
+    </div>
+
+    <div class="tabs">
+      <button class="active" id="loginTab"
+        onclick="showLogin()">Log in</button>
+      <button id="registerTab"
+        onclick="showRegister()">Create account</button>
+    </div>
+
+    <form onsubmit="handleSubmit(event)">
+
+      <label for="username">Username</label>
+      <input id="username" type="text"
+        placeholder="Enter your username"
+        autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password" required>
+
+      <div id="confirmArea" class="hidden">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" type="password"
+          placeholder="Enter your password again"
+          autocomplete="new-password">
+      </div>
+
+      <button class="submit" id="submitButton" type="submit">
+        Log in
+      </button>
+
+    </form>
+  </div>
+
+  <div class="footer">
+    Nudge · A little closer, wherever you are.
+  </div>
+
+</div>
+
+<script>
+let mode = "login";
+
+function showLogin() {
+  mode = "login";
+  document.getElementById("heading").textContent =
+    "Welcome to Nudge";
+  document.getElementById("subtitle").textContent =
+    "Your conversations, all in one place.";
+  document.getElementById("submitButton").textContent = "Log in";
+  document.getElementById("confirmArea").classList.add("hidden");
+  document.getElementById("confirm").required = false;
+  document.getElementById("loginTab").classList.add("active");
+  document.getElementById("registerTab").classList.remove("active");
+}
+
+function showRegister() {
+  mode = "register";
+  document.getElementById("heading").textContent =
+    "Join Nudge";
+  document.getElementById("subtitle").textContent =
+    "Create an account and start chatting.";
+  document.getElementById("submitButton").textContent =
+    "Create account";
+  document.getElementById("confirmArea").classList.remove("hidden");
+  document.getElementById("confirm").required = true;
+  document.getElementById("loginTab").classList.remove("active");
+  document.getElementById("registerTab").classList.add("active");
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  const light = document.body.classList.contains("light");
+  document.getElementById("themeButton").textContent =
+    light ? "☾ Dark mode" : "☀ Light mode";
+  localStorage.setItem("nudgeTheme", light ? "light" : "dark");
+}
+
+if (localStorage.getItem("nudgeTheme") === "light") {
+  toggleTheme();
+}
+
+function handleSubmit(event) {
+  event.preventDefault();
+
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+
+  if (mode === "register" && password !== confirm) {
+    alert("Your passwords don't match!");
+    return;
+  }
+
+  alert("Nudge's account system isn't connected yet. That's our next step!");
+}
+</script>
+
+</body>
+</html>
