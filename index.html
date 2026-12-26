@@ -3,254 +3,151 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nudge</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --bg: #08090c;
-  --panel: #111319;
-  --text: #ffffff;
-  --muted: #9297a3;
-  --border: #252832;
-  --accent: #568cff;
+  --bg:#08090c; --panel:#111319; --text:#fff;
+  --muted:#9297a3; --border:#252832; --accent:#568cff;
 }
-
 body.light {
-  --bg: #f4f5f8;
-  --panel: #ffffff;
-  --text: #171923;
-  --muted: #777d8b;
-  --border: #e5e7ed;
-  --accent: #3979ed;
+  --bg:#f4f5f8; --panel:#fff; --text:#171923;
+  --muted:#777d8b; --border:#e5e7ed; --accent:#3979ed;
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  transition: background .2s, color .2s;
+  margin:0; min-height:100vh; display:flex; justify-content:center;
+  align-items:center; background:var(--bg); color:var(--text);
+  font-family:Arial,sans-serif; transition:.2s;
 }
-
-.container {
-  width: 100%;
-  max-width: 420px;
-  padding: 25px;
+.container {width:100%;max-width:420px;padding:25px}
+.top {display:flex;justify-content:space-between;align-items:center;margin-bottom:45px}
+.logo {font-size:27px;font-weight:800;letter-spacing:-1px}
+.theme,.secondary {
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--text);border-radius:20px;padding:10px 14px;cursor:pointer;
 }
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 45px;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.theme {
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--text);
-  border-radius: 20px;
-  padding: 10px 14px;
-  cursor: pointer;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 30px 24px;
-}
-
-h1 {
-  margin: 0 0 9px;
-  font-size: 27px;
-}
-
-.subtitle {
-  color: var(--muted);
-  margin-bottom: 28px;
-  font-size: 14px;
-}
-
-.tabs {
-  display: flex;
-  gap: 8px;
-  padding: 5px;
-  background: var(--bg);
-  border-radius: 12px;
-  margin-bottom: 25px;
-}
-
+.panel {background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:30px 24px}
+h1 {margin:0 0 9px;font-size:27px}
+.subtitle {color:var(--muted);margin-bottom:28px;font-size:14px}
+.tabs {display:flex;gap:8px;padding:5px;background:var(--bg);border-radius:12px;margin-bottom:25px}
 .tabs button {
-  flex: 1;
-  border: 0;
-  padding: 11px;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 14px;
+  flex:1;border:0;padding:11px;border-radius:9px;background:transparent;
+  color:var(--muted);cursor:pointer;font-size:14px;
 }
-
-.tabs button.active {
-  background: var(--panel);
-  color: var(--text);
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  margin: 17px 0 8px;
-}
-
+.tabs button.active {background:var(--panel);color:var(--text)}
+label {display:block;font-size:13px;margin:17px 0 8px}
 input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  font-size: 15px;
+  width:100%;padding:14px;border-radius:11px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);outline:none;font-size:15px;
 }
-
-input:focus {
-  border-color: var(--accent);
-}
-
+input:focus {border-color:var(--accent)}
 .submit {
-  width: 100%;
-  margin-top: 25px;
-  padding: 15px;
-  border: 0;
-  border-radius: 11px;
-  background: var(--accent);
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
+  width:100%;margin-top:25px;padding:15px;border:0;border-radius:11px;
+  background:var(--accent);color:white;font-weight:bold;font-size:15px;cursor:pointer;
 }
-
-.footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 24px;
-}
-
-.hidden {
-  display: none;
-}
+.submit:disabled {opacity:.6;cursor:wait}
+.footer {text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+.hidden {display:none!important}
+#message {font-size:13px;margin-top:15px;line-height:1.5;color:var(--muted)}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
   <div class="top">
     <div class="logo">nudge.</div>
-    <button class="theme" onclick="toggleTheme()" id="themeButton">
-      ☀ Light mode
-    </button>
+    <button class="theme" id="themeButton" onclick="toggleTheme()">☀ Light mode</button>
   </div>
 
-  <div class="panel">
-
+  <div class="panel" id="authPanel">
     <h1 id="heading">Welcome to Nudge</h1>
-    <div class="subtitle" id="subtitle">
-      Your conversations, all in one place.
-    </div>
+    <div class="subtitle" id="subtitle">Your conversations, all in one place.</div>
 
     <div class="tabs">
-      <button class="active" id="loginTab"
-        onclick="showLogin()">Log in</button>
-      <button id="registerTab"
-        onclick="showRegister()">Create account</button>
+      <button class="active" id="loginTab" onclick="showLogin()">Log in</button>
+      <button id="registerTab" onclick="showRegister()">Create account</button>
     </div>
 
-    <form onsubmit="handleSubmit(event)">
-
+    <form id="authForm">
       <label for="username">Username</label>
-      <input id="username" type="text"
-        placeholder="Enter your username"
-        autocomplete="username" required>
+      <input id="username" type="text" placeholder="Enter your username"
+        autocomplete="username" minlength="3" maxlength="20"
+        pattern="[A-Za-z0-9_]+" required>
 
       <label for="password">Password</label>
-      <input id="password" type="password"
-        placeholder="Enter your password"
+      <input id="password" type="password" placeholder="Enter your password"
         autocomplete="current-password" required>
 
       <div id="confirmArea" class="hidden">
         <label for="confirm">Confirm password</label>
-        <input id="confirm" type="password"
-          placeholder="Enter your password again"
+        <input id="confirm" type="password" placeholder="Enter your password again"
           autocomplete="new-password">
       </div>
 
-      <button class="submit" id="submitButton" type="submit">
-        Log in
-      </button>
-
+      <button class="submit" id="submitButton" type="submit">Log in</button>
+      <div id="message" role="status"></div>
     </form>
   </div>
 
-  <div class="footer">
-    Nudge · A little closer, wherever you are.
+  <div class="panel hidden" id="homePanel">
+    <h1>You're in!</h1>
+    <div class="subtitle" id="welcomeText">Welcome to Nudge.</div>
+    <p style="color:var(--muted);font-size:14px">
+      Your account is connected. Your conversations will live here.
+    </p>
+    <button class="submit" onclick="logout()">Log out</button>
   </div>
 
+  <div class="footer">Nudge · A little closer, wherever you are.</div>
 </div>
 
 <script>
+const SUPABASE_URL = "https://hppyqdjmwwexjctgxhkn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_EVkJ-53WY2jhvPARtnF67A_bEBMOPZh";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  { auth: { persistSession: true, autoRefreshToken: true } }
+);
+
 let mode = "login";
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+}
 
 function showLogin() {
   mode = "login";
-  document.getElementById("heading").textContent =
-    "Welcome to Nudge";
-  document.getElementById("subtitle").textContent =
-    "Your conversations, all in one place.";
-  document.getElementById("submitButton").textContent = "Log in";
-  document.getElementById("confirmArea").classList.add("hidden");
-  document.getElementById("confirm").required = false;
-  document.getElementById("loginTab").classList.add("active");
-  document.getElementById("registerTab").classList.remove("active");
+  heading.textContent = "Welcome to Nudge";
+  subtitle.textContent = "Your conversations, all in one place.";
+  submitButton.textContent = "Log in";
+  confirmArea.classList.add("hidden");
+  confirm.required = false;
+  password.autocomplete = "current-password";
+  loginTab.classList.add("active");
+  registerTab.classList.remove("active");
+  showMessage("");
 }
 
 function showRegister() {
   mode = "register";
-  document.getElementById("heading").textContent =
-    "Join Nudge";
-  document.getElementById("subtitle").textContent =
-    "Create an account and start chatting.";
-  document.getElementById("submitButton").textContent =
-    "Create account";
-  document.getElementById("confirmArea").classList.remove("hidden");
-  document.getElementById("confirm").required = true;
-  document.getElementById("loginTab").classList.remove("active");
-  document.getElementById("registerTab").classList.add("active");
+  heading.textContent = "Join Nudge";
+  subtitle.textContent = "Create an account and start chatting.";
+  submitButton.textContent = "Create account";
+  confirmArea.classList.remove("hidden");
+  confirm.required = true;
+  password.autocomplete = "new-password";
+  loginTab.classList.remove("active");
+  registerTab.classList.add("active");
+  showMessage("");
 }
 
 function toggleTheme() {
   document.body.classList.toggle("light");
   const light = document.body.classList.contains("light");
-  document.getElementById("themeButton").textContent =
-    light ? "☾ Dark mode" : "☀ Light mode";
+  themeButton.textContent = light ? "☾ Dark mode" : "☀ Light mode";
   localStorage.setItem("nudgeTheme", light ? "light" : "dark");
 }
 
@@ -258,20 +155,84 @@ if (localStorage.getItem("nudgeTheme") === "light") {
   toggleTheme();
 }
 
-function handleSubmit(event) {
+function showHome(username) {
+  authPanel.classList.add("hidden");
+  homePanel.classList.remove("hidden");
+  welcomeText.textContent = "Signed in as @" + username;
+}
+
+authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const password = document.getElementById("password").value;
-  const confirm = document.getElementById("confirm").value;
+  const usernameValue = username.value.trim().toLowerCase();
+  const passwordValue = password.value;
 
-  if (mode === "register" && password !== confirm) {
-    alert("Your passwords don't match!");
+  if (mode === "register" && passwordValue !== confirm.value) {
+    showMessage("Your passwords don't match.");
     return;
   }
 
-  alert("Nudge's account system isn't connected yet. That's our next step!");
-}
-</script>
+  submitButton.disabled = true;
+  submitButton.textContent = mode === "register" ? "Creating account..." : "Logging in...";
+  showMessage("");
 
+  try {
+    if (mode === "register") {
+      const { data, error } = await supabase.functions.invoke("nudge-register", {
+        body: { username: usernameValue, password: passwordValue }
+      });
+
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || "Registration failed.");
+
+      showLogin();
+      username.value = usernameValue;
+      password.value = "";
+      showMessage("Account created! You can now log in.");
+    } else {
+      const { data, error } = await supabase.functions.invoke("nudge-login", {
+        body: { username: usernameValue, password: passwordValue }
+      });
+
+      if (error) throw error;
+      if (!data?.success || !data?.session) {
+        throw new Error(data?.error || "Login failed.");
+      }
+
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token
+      });
+
+      if (sessionError) throw sessionError;
+      showHome(usernameValue);
+    }
+  } catch (error) {
+    console.error(error);
+    showMessage(error.message || "Something went wrong. Please try again.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = mode === "register" ? "Create account" : "Log in";
+  }
+});
+
+async function logout() {
+  await supabase.auth.signOut();
+  homePanel.classList.add("hidden");
+  authPanel.classList.remove("hidden");
+  showLogin();
+}
+
+async function restoreSession() {
+  const { data } = await supabase.auth.getSession();
+  if (data.session) {
+    const { data: userData } = await supabase.auth.getUser();
+    const name = userData?.user?.user_metadata?.username || "Nudge user";
+    showHome(name);
+  }
+}
+
+restoreSession();
+</script>
 </body>
 </html>
